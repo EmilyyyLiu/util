@@ -1,14 +1,18 @@
 export { default as useEvent } from './hooks/useEvent';
 export { default as useMergedState } from './hooks/useMergedState';
 export { default as useControlledState } from './hooks/useControlledState';
-export { default as useId, getId } from './hooks/useId';
+export { default as useId, getId, resetUuid } from './hooks/useId';
 export {
   default as useLayoutEffect,
   useLayoutUpdateEffect,
 } from './hooks/useLayoutEffect';
 export { default as useMemo } from './hooks/useMemo';
 export { default as useState } from './hooks/useState';
+export type { SetState } from './hooks/useState';
 export { default as useSyncState } from './hooks/useSyncState';
+export type { SetState as SyncSetState } from './hooks/useSyncState';
+export { default as useEffect } from './hooks/useEffect';
+export { default as useMobile } from './hooks/useMobile';
 
 export {
   composeRef,
@@ -21,8 +25,13 @@ export {
 
 export { default as canUseDom } from './Dom/canUseDom';
 export { default as contains } from './Dom/contains';
-export { injectCSS, removeCSS, updateCSS } from './Dom/dynamicCSS';
-export type { Prepend } from './Dom/dynamicCSS';
+export {
+  injectCSS,
+  removeCSS,
+  updateCSS,
+  clearContainerCache,
+} from './Dom/dynamicCSS';
+export type { Prepend, ContainerType, AppendType } from './Dom/dynamicCSS';
 export { getDOM, isDOM } from './Dom/findDOMNode';
 export {
   getFocusNodeList,
@@ -32,7 +41,9 @@ export {
 } from './Dom/focus';
 export type { InputFocusOptions } from './Dom/focus';
 export { default as isVisible } from './Dom/isVisible';
-export { getShadowRoot } from './Dom/shadow';
+export { default as ScrollLocker } from './Dom/scrollLocker';
+export type { scrollLockOptions } from './Dom/scrollLocker';
+export { getShadowRoot, inShadow } from './Dom/shadow';
 export { isStyleSupport } from './Dom/styleChecker';
 
 export { default as KeyCode } from './KeyCode';
@@ -49,14 +60,20 @@ export { default as raf } from './raf';
 export { default as toArray } from './Children/toArray';
 export type { Option as ToArrayOptions } from './Children/toArray';
 export { default as mergeProps } from './mergeProps';
+export { default as composeProps } from './composeProps';
 
 export { default as get } from './utils/get';
 export { default as set, merge, mergeWith } from './utils/set';
+export type { Path, MergeFn } from './utils/set';
 
 export { default as warning, noteOnce, resetWarned } from './warning';
 
 export { render, unmount } from './React/render';
+export { default as isFragment } from './React/isFragment';
 export { spyElementPrototype, spyElementPrototypes } from './test/domHook';
+export type { ElementClass, Property } from './test/domHook';
 export { default as Portal } from './Portal';
 export type { PortalProps, PortalRef } from './Portal';
 export type { GetContainer } from './PortalWrapper';
+export { default as setStyle } from './setStyle';
+export type { SetStyleOptions } from './setStyle';
